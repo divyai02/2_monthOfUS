@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya & Samaksh - Happy 2 Months Anniversary 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ambient Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 3D V-NECKLACE CHAIN & LOCKET INTRO OVERLAY -->
+    <div id="locket-intro" class="locket-overlay">
+        <div class="necklace-container">
+            <!-- Left & Right Gold Chain Strands forming V-Shape -->
+            <svg class="necklace-svg" viewBox="0 0 400 300" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff5a0" />
+                        <stop offset="30%" stop-color="#ffd700" />
+                        <stop offset="70%" stop-color="#b8860b" />
+                        <stop offset="100%" stop-color="#d4af37" />
+                    </linearGradient>
+                    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                </defs>
+                <path d="M 40 -10 Q 120 120 182 175" fill="none" stroke="url(#goldGradient)" stroke-width="6"
+                    stroke-dasharray="8 4" filter="url(#goldGlow)" />
+                <path d="M 360 -10 Q 280 120 218 175" fill="none" stroke="url(#goldGradient)" stroke-width="6"
+                    stroke-dasharray="8 4" filter="url(#goldGlow)" />
+            </svg>
+
+            <!-- 3D Puff Heart Pendant Locket -->
+            <div class="locket-3d-container" id="locket-btn">
+                <div class="locket-heart" id="locket-heart">
+                    <div class="locket-cover left-cover"></div>
+                    <div class="locket-cover right-cover"></div>
+                    <div class="locket-inside">
+                        <span class="locket-sparkle">✨</span>
+                        <h2 class="locket-names">Divya & Samaksh</h2>
+                        <p class="locket-sub">April 29, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="intro-prompt" id="intro-prompt">Tap the Golden Locket to Unlock Our World 💕</div>
+    </div>
+
+    <!-- Navigation / Music Toggle -->
+    <nav class="glass-nav">
+        <div class="nav-brand">Divya & Samaksh ✨</div>
+        <button id="music-btn" class="nav-btn" aria-label="Toggle Romantic Music">
+            <span class="music-icon">🎵</span> <span id="music-text">Play Ambience</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Container with 3D Perspective -->
+    <main class="main-container">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="badge-3d">Happy 2 Months Anniversary</div>
+            <h1 class="hero-title">60 Days of Pure Magic</h1>
+            <p class="hero-subtitle">Ever since April 29 at 12:06 AM when our journey officially began.</p>
+            <a href="#counter-section" class="btn-3d glowing">
+                <span>Explore Our Journey ✨</span>
+            </a>
+        </section>
+
+        <!-- Real-Time Counter Section -->
+        <section id="counter-section" class="section">
+            <h2 class="section-title">Counting Every Second with You</h2>
+            <p class="section-subtitle">Since April 29, 12:06 AM 💕</p>
+
+            <div class="counter-grid">
+                <div class="counter-card 3d-card">
+                    <div class="card-inner">
+                        <span class="counter-num" id="months">02</span>
+                        <span class="counter-label">Months</span>
+                    </div>
+                </div>
+                <div class="counter-card 3d-card">
+                    <div class="card-inner">
+                        <span class="counter-num" id="days">00</span>
+                        <span class="counter-label">Days</span>
+                    </div>
+                </div>
+                <div class="counter-card 3d-card">
+                    <div class="card-inner">
+                        <span class="counter-num" id="hours">00</span>
+                        <span class="counter-label">Hours</span>
+                    </div>
+                </div>
+                <div class="counter-card 3d-card">
+                    <div class="card-inner">
+                        <span class="counter-num" id="seconds">00</span>
+                        <span class="counter-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 3D Polaroid Memories Section -->
+        <section class="section">
+            <h2 class="section-title">Our Favorite Moments</h2>
+            <p class="section-subtitle">Click any polaroid to upload your favorite pictures together! 📸</p>
+
+            <div class="polaroid-grid">
+                <div class="polaroid-card 3d-tilt" data-id="photo-1">
+                    <input type="file" accept="image/*" class="photo-input" id="input-1">
+                    <label for="input-1" class="polaroid-img-wrapper">
+                        <img id="img-1" src="navratri.jpeg" alt="Memory 1" class="polaroid-img">
+                        <div class="upload-placeholder hidden" id="placeholder-1">
+                            <span class="camera-icon">📷</span>
+                            <span>Tap to Add Photo</span>
+                        </div>
+                    </label>
+                    <div class="polaroid-caption">Where It All Began ✨</div>
+                </div>
+
+                <div class="polaroid-card 3d-tilt" data-id="photo-2">
+                    <input type="file" accept="image/*" class="photo-input" id="input-2">
+                    <label for="input-2" class="polaroid-img-wrapper">
+                        <img id="img-2" src="saree.jpeg" alt="Memory 2" class="polaroid-img">
+                        <div class="upload-placeholder hidden" id="placeholder-2">
+                            <span class="camera-icon">💖</span>
+                            <span>Our Cute Date</span>
+                        </div>
+                    </label>
+                    <div class="polaroid-caption">Us being Us</div>
+                </div>
+
+                <div class="polaroid-card 3d-tilt" data-id="photo-3">
+                    <input type="file" accept="image/*" class="photo-input" id="input-3">
+                    <label for="input-3" class="polaroid-img-wrapper">
+                        <img id="img-3" src="mcd.jpeg" alt="Memory 3" class="polaroid-img">
+                        <div class="upload-placeholder hidden" id="placeholder-3">
+                            <span class="camera-icon">🌹</span>
+                            <span>Favorite Moment</span>
+                        </div>
+                    </label>
+                    <div class="polaroid-caption">Your Sweet Smile 🥰</div>
+                </div>
+
+                <div class="polaroid-card 3d-tilt" data-id="photo-4">
+                    <input type="file" accept="image/*" class="photo-input" id="input-4">
+                    <label for="input-4" class="polaroid-img-wrapper">
+                        <img id="img-4" src="uran.jpeg" alt="Memory 4" class="polaroid-img">
+                        <div class="upload-placeholder hidden" id="placeholder-4">
+                            <span class="camera-icon">👑</span>
+                            <span>Always & Forever</span>
+                        </div>
+                    </label>
+                    <div class="polaroid-caption">Here is to Forever 💕</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STANDALONE VINTAGE BURNT PARCHMENT LOVE LETTER SECTION -->
+        <section class="section letter-section">
+            <h2 class="section-title">A Special Letter for You</h2>
+            <p class="section-subtitle">Written from my heart to yours 💌</p>
+
+            <div class="burnt-paper-container">
+                <div class="burnt-paper-card">
+                    <h3 class="burnt-letter-heading">My Dearest Samaksh,</h3>
+
+                    <div class="burnt-letter-body">
+                        <p>
+                            The day i said yes to u that is the best decision of my life..u r perfect in each and every
+                            way..the wqay u understand me the way u care for me..the way u love me..i swear nobody could
+                            ever do that..and i decided that this guy will be my forever partner..u make me feel
+                            valued..u embrace my insecurities..i cannot thank enough that god gave me u as a best
+                            gift..i love u till forever..and yes u r my end game. aka my soon to be Purushan
+                        </p>
+                    </div>
+
+                    <div class="burnt-letter-signature">Forever Yours, Divya ✨</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Divya & Samaksh | 2 Months & Counting 💕</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,585 @@
+/* Global Reset & Styling System */
+:root {
+  --bg-gradient: linear-gradient(135deg, #0d0614 0%, #1a0b2e 50%, #2a0826 100%);
+  --primary-rose: #ff4b72;
+  --secondary-magenta: #e0245e;
+  --accent-gold: #ffd700;
+  --text-light: #f8f9fa;
+  --text-muted: #d1c4e9;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-vintage: 'Cinzel Decorative', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ambient Canvas */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ======================================================== */
+/* 🔒 3D V-NECKLACE LOCKET INTRO OVERLAY STYLING */
+/* ======================================================== */
+.locket-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1b0a26 0%, #09030d 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s ease;
+}
+
+.locket-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.necklace-container {
+  position: relative;
+  width: 400px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1000px;
+}
+
+.necklace-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.locket-3d-container {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 140px;
+  cursor: pointer;
+  perspective: 1000px;
+  animation: floatLocket 3.5s ease-in-out infinite alternate;
+}
+
+/* Puffed 3D Golden Heart Pendant matching reference photo */
+.locket-heart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #fff3a1 0%, #ffd700 40%, #c59b27 75%, #8c680d 100%);
+  clip-path: path('M 75 135 C 75 135 10 85 10 40 C 10 18 28 5 52 5 C 66 5 71 14 75 23 C 79 14 84 5 98 5 C 122 5 140 18 140 40 C 140 85 75 135 75 135 Z');
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset -4px -4px 10px rgba(0,0,0,0.5), inset 4px 4px 10px rgba(255,255,255,0.8);
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.locket-3d-container:hover .locket-heart {
+  transform: scale(1.08) rotateZ(2deg);
+}
+
+/* Attachment Loops on Side */
+.locket-heart::before, .locket-heart::after {
+  content: '';
+  position: absolute;
+  top: 35px;
+  width: 12px;
+  height: 16px;
+  border: 3px solid #ffd700;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255,215,0,0.8);
+}
+.locket-heart::before { left: -6px; }
+.locket-heart::after { right: -6px; }
+
+.locket-cover {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff7b3, #d4af37 60%, #997511);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.left-cover {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid #7a5803;
+}
+
+.right-cover {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid #7a5803;
+}
+
+/* Open State for Covers */
+.locket-heart.open .left-cover {
+  transform: rotateY(-140deg);
+}
+
+.locket-heart.open .right-cover {
+  transform: rotateY(140deg);
+}
+
+.locket-inside {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #2a0833, #120317);
+  padding: 15px;
+  text-align: center;
+  z-index: 2;
+}
+
+.locket-sparkle {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.locket-names {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  background: linear-gradient(45deg, #fff, #ffd700, #ff758c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.locket-sub {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--accent-gold);
+  margin-top: 4px;
+}
+
+.intro-prompt {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  letter-spacing: 1.5px;
+  animation: pulse 2s infinite;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Keyframes for Intro */
+@keyframes floatLocket {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-8px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Glass Navigation */
+.glass-nav {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1000px;
+  background: rgba(26, 11, 46, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 12px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-brand {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-btn {
+  background: rgba(255, 75, 114, 0.2);
+  border: 1px solid var(--primary-rose);
+  color: var(--text-light);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn:hover {
+  background: var(--primary-rose);
+  box-shadow: 0 0 15px rgba(255, 75, 114, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Main Layout */
+.main-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  padding: 60px 20px 80px;
+  perspective: 1000px;
+}
+
+.badge-3d {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255,75,114,0.3), rgba(255,215,0,0.2));
+  border: 1px solid rgba(255,215,0,0.5);
+  backdrop-filter: blur(8px);
+  padding: 8px 24px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(255, 75, 114, 0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #ffffff 30%, #ff758c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 30px rgba(255, 75, 114, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* Buttons 3D */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--primary-rose), var(--secondary-magenta));
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(255, 75, 114, 0.4), 0 4px 0 #b31238;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(255, 75, 114, 0.6), 0 6px 0 #b31238;
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 5px 15px rgba(255, 75, 114, 0.4), 0 2px 0 #b31238;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 100px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* Live Counter 3D Cards Grid */
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  perspective: 1000px;
+}
+
+.counter-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.counter-card:hover {
+  transform: translateY(-10px) rotateX(10deg) rotateY(-5deg);
+  box-shadow: 0 20px 40px rgba(255, 75, 114, 0.25);
+  border-color: rgba(255, 75, 114, 0.5);
+}
+
+.counter-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #fff, var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.counter-label {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* 3D Tilt Polaroid Gallery */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  perspective: 1000px;
+}
+
+.polaroid-card {
+  background: #ffffff;
+  padding: 15px 15px 25px 15px;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-12px) scale(1.03) rotateZ(2deg);
+  box-shadow: 0 25px 50px rgba(255, 75, 114, 0.3);
+}
+
+.photo-input {
+  display: none;
+}
+
+.polaroid-img-wrapper {
+  display: block;
+  width: 100%;
+  height: 240px;
+  background: #150a21;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.polaroid-card:hover .polaroid-img {
+  transform: scale(1.08);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.upload-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #a092b7;
+  gap: 10px;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, #1f1032, #2d1647);
+  transition: background 0.3s ease;
+}
+
+.upload-placeholder:hover {
+  background: linear-gradient(135deg, #2a1544, #3d1c61);
+  color: var(--accent-gold);
+}
+
+.camera-icon {
+  font-size: 2.2rem;
+}
+
+.polaroid-caption {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: #1a0b2e;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* ======================================================== */
+/* 📜 STANDALONE VINTAGE BURNT PARCHMENT PAPER LETTER STYLING */
+/* Matches user reference image: Aged light brown parchment center */
+/* with heavy charred black-brown burnt edges all around */
+/* ======================================================== */
+.burnt-paper-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px;
+}
+
+.burnt-paper-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  background: radial-gradient(circle at center, #f5e4bd 0%, #ebce97 50%, #b88d51 80%, #573915 94%, #1f1003 100%);
+  color: #261001;
+  padding: 60px 45px;
+  box-shadow: 
+    inset 0 0 60px rgba(18, 7, 1, 0.95), 
+    inset 0 0 15px rgba(0, 0, 0, 0.9),
+    0 20px 50px rgba(0, 0, 0, 0.8);
+  border-radius: 8px 32px 5px 36px;
+  border: 4px dashed #3d2105;
+  outline: 6px solid #1a0a02;
+  text-align: left;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.burnt-paper-card:hover {
+  transform: translateY(-5deg);
+  box-shadow: 
+    inset 0 0 70px rgba(18, 7, 1, 0.98), 
+    0 30px 60px rgba(0, 0, 0, 0.9);
+}
+
+.burnt-letter-heading {
+  font-family: var(--font-heading);
+  color: #3d1705;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  border-bottom: 2px wavy #784b1b;
+  padding-bottom: 10px;
+}
+
+.burnt-letter-body {
+  font-size: 1.15rem;
+  line-height: 1.95;
+  color: #210c01;
+  margin-bottom: 40px;
+  font-family: var(--font-body);
+  min-height: 200px;
+}
+
+.burnt-letter-signature {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: #521804;
+  text-align: right;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 20px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.8rem; }
+  .section-title { font-size: 2rem; }
+  .glass-nav { width: 95%; padding: 10px 20px; }
+  .necklace-container { width: 320px; height: 260px; }
+  .burnt-paper-card { padding: 40px 25px; }
+  .burnt-letter-heading { font-size: 1.8rem; }
+  .burnt-letter-signature { font-size: 2rem; }
+}
